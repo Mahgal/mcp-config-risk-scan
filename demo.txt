@@ -1,0 +1,23 @@
+mcp-config-risk-scan  4 server(s)
+Server                Score Grade  Top risk
+------------------------------------------------------------------------------
+files-everything         35     D  unpinned-package
+shell-helper             75     B  shell-wrapper
+remote-search            80     B  cleartext-remote
+pinned-git              100     A  none
+
+files-everything: [medium] npx package is not pinned to a version
+  fix: pin the exact version you reviewed (package@x.y.z or package==x.y.z)
+files-everything: [medium] npx -y auto-accepts package installation prompts
+  fix: install once yourself, then drop -y
+files-everything: [high] filesystem scope is broad: /
+  fix: scope the server to the one project directory it needs
+files-everything: [high] env GITHUB_TOKEN holds a plaintext secret (value redacted)
+  fix: replace it with a reference such as ${GITHUB_TOKEN} and keep the value in your secret store
+shell-helper: [high] server launches through a shell wrapper
+  fix: call the server binary directly so arguments cannot be reinterpreted by a shell
+remote-search: [high] remote MCP endpoint uses cleartext http: search.example.invalid
+  fix: use https so tool calls and results cannot be read or altered in transit
+pinned-git: no findings
+
+3 server(s) have high-severity launch risks. Fix those before the next agent session.
