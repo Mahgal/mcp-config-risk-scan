@@ -67,3 +67,15 @@ Covers JSONC parsing, scoped-package pinning, secret redaction (the test asserts
 ## License
 
 MIT
+
+## Part of the agent-audit toolkit
+
+Small, stdlib-only, read-only auditors for AI-agent setups — each one screen, one score:
+
+- [agent-skills-audit](https://github.com/Mahgal/agent-skills-audit) — audit a skills repo before you install it
+- [skill-egress-audit](https://github.com/Mahgal/skill-egress-audit) — undisclosed network egress in skills
+- [mcp-config-risk-scan](https://github.com/Mahgal/mcp-config-risk-scan) — risky MCP server configs
+- [agent-memory-check](https://github.com/Mahgal/agent-memory-check) — can your agent memory folder be trusted?
+- [gguf-context-budget](https://github.com/Mahgal/gguf-context-budget) — largest GGUF context that fits your RAM
+
+If one of these saved you a bad install, a star helps other builders find it. Issues and PRs welcome — see CONTRIBUTING.md.
